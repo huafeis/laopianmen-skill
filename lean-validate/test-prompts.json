@@ -1,0 +1,52 @@
+{
+  "skill": "lean-validate",
+  "version": "0.1.0",
+  "source_book": "《捞偏门》 — 偏门网/小花花",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我有个开店的想法，怎么小成本先验证一下行不行？",
+      "expected_behavior": "激活 lean-validate，设计最小闭环（单渠道/一单）+ 百元级试水",
+      "notes": "典型低成本验证场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "要不要先交加盟费？我想先小范围试试再做决定。",
+      "expected_behavior": "激活 lean-validate，给出先小成本试水再决定升级的路径",
+      "notes": "犹豫先投入场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "广告投放怎么测投入产出比？什么时候该放大？",
+      "expected_behavior": "激活 lean-validate，给出小额投放→ROI 测算→盈利加码/亏损止损的决策循环",
+      "notes": "ROI 决策场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个项目是不是骗局？",
+      "expected_behavior": "不应激活 lean-validate，应先激活 project-vet-check",
+      "notes": "跨 skill 混淆诱饵：验证前必须先过滤"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么给产品定价，让客户觉得值又买得起？",
+      "expected_behavior": "不应激活 lean-validate，应激活 hook-psychology-sales（价值感知定价）",
+      "notes": "跨 skill 混淆诱饵：定价属于成交设计"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我想先花 5000 块试一下这个项目，行不行？",
+      "expected_behavior": "边界：5000 元超出'百元级试水'原则——应建议把最小闭环缩到更小成本（单渠道/单量级），验证成功再逐步放大",
+      "notes": "边界：投入规模与验证原则"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆）+ 1 条 edge_case"
+}

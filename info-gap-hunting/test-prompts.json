@@ -1,0 +1,52 @@
+{
+  "skill": "info-gap-hunting",
+  "version": "0.1.0",
+  "source_book": "《捞偏门》 — 偏门网/小花花",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "想找个副业，听说信息差生意能赚钱，怎么系统地找差价？",
+      "expected_behavior": "激活 info-gap-hunting，按渠道差/认知差/地域差三类扫描并评估窗口期",
+      "notes": "典型找信息差机会场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "同一款相机在闲鱼和淘宝价格差很多，这中间有什么门道？我能不能做？",
+      "expected_behavior": "激活 info-gap-hunting，分析跨平台渠道差、验证价差真实性与可操作性",
+      "notes": "渠道差典型场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "什么是无货源一件代发？我想试试水。",
+      "expected_behavior": "激活 info-gap-hunting，拆解跨平台搬运加价的逻辑并提示平台风险",
+      "notes": "搬运套利典型场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我判断这个理财项目是不是资金盘。",
+      "expected_behavior": "不应激活 info-gap-hunting，应激活 project-vet-check",
+      "notes": "跨 skill 混淆诱饵：资金盘判断属于防骗"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我家奶茶店没人来，怎么引流获客？",
+      "expected_behavior": "不应激活 info-gap-hunting，应激活 traffic-channel-pick",
+      "notes": "跨 skill 混淆诱饵：获客渠道问题"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "看到有人低价卖电影票，比官网便宜一半，能买吗？",
+      "expected_behavior": "边界：既涉及渠道价差分析，又存在'超低价'骗局风险——应提示先跑 project-vet-check 的防骗检查，再谈套利",
+      "notes": "边界：套利与防骗的交界"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆）+ 1 条 edge_case"
+}

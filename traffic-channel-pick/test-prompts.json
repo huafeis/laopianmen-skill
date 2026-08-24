@@ -1,0 +1,52 @@
+{
+  "skill": "traffic-channel-pick",
+  "version": "0.1.0",
+  "source_book": "《捞偏门》 — 偏门网/小花花",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "做了个公众号没人看，怎么引流？",
+      "expected_behavior": "激活 traffic-channel-pick，定义人群反推渠道、设计冷启动内容",
+      "notes": "典型引流场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我卖母婴用品，做抖音还是小红书？",
+      "expected_behavior": "激活 traffic-channel-pick，按人群-渠道匹配选择平台（宝妈聚集地）",
+      "notes": "渠道选择场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "新号怎么养号、怎么冷启动？",
+      "expected_behavior": "激活 traffic-channel-pick，给出养号提权重 + 模仿非搬运 + 内容冷启动路径",
+      "notes": "冷启动场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个项目靠不靠谱，能不能投钱？",
+      "expected_behavior": "不应激活 traffic-channel-pick，应激活 project-vet-check",
+      "notes": "跨 skill 混淆诱饵：项目判断问题"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么设计会员充值套餐留住客户？",
+      "expected_behavior": "不应激活 traffic-channel-pick，应激活 hook-psychology-sales（消费阶梯/留存）",
+      "notes": "跨 skill 混淆诱饵：成交设计问题"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "要不要买粉、买流量快速起号？",
+      "expected_behavior": "边界：明确不推荐违规买量（平台风控是硬约束）——应引导合规冷启动与内容差异化，必要时小范围付费投放测 ROI",
+      "notes": "边界：快速起量诱惑与合规底线"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆）+ 1 条 edge_case"
+}

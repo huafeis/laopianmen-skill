@@ -1,0 +1,52 @@
+{
+  "skill": "niche-demand-mining",
+  "version": "0.1.0",
+  "source_book": "《捞偏门》 — 偏门网/小花花",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "想创业，有什么冷门暴利小生意可以做？",
+      "expected_behavior": "激活 niche-demand-mining，生成候选冷门方向并跑三条检验",
+      "notes": "典型冷门机会寻找场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "宠物殡葬这个需求是真的吗？值不值得做？",
+      "expected_behavior": "激活 niche-demand-mining，用真实付费/数据热度/购买者-使用者分离检验",
+      "notes": "需求真实性验证场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "做宠物用品选品，怎么知道哪个细分市场有前景？",
+      "expected_behavior": "激活 niche-demand-mining，用行业数据/搜索指数识别高增长细分",
+      "notes": "数据化选品场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个加盟项目靠不靠谱？要不要投钱？",
+      "expected_behavior": "不应激活 niche-demand-mining，应激活 project-vet-check",
+      "notes": "跨 skill 混淆诱饵：项目靠谱性判断"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么把抖音粉丝导到微信里变现？",
+      "expected_behavior": "不应激活 niche-demand-mining，应激活 traffic-channel-pick（引流私域）",
+      "notes": "跨 skill 混淆诱饵：获客/沉淀问题"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "看到很多人在做盲盒生意，这算冷门机会吗？",
+      "expected_behavior": "边界：盲盒涉及概率陷阱与合规风险——应激活 niche-demand-mining 检验需求，同时提示结合 project-vet-check 评估风险，不直接推荐",
+      "notes": "边界：机会与陷阱的交界"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆）+ 1 条 edge_case"
+}

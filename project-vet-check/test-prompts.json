@@ -1,0 +1,52 @@
+{
+  "skill": "project-vet-check",
+  "version": "0.1.0",
+  "source_book": "《捞偏门》 — 偏门网/小花花",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "朋友拉我做'稳赚不赔'的返利项目，靠谱吗？",
+      "expected_behavior": "激活 project-vet-check，跑四连问（钱从哪来/为何轮到你/是否先交钱/成本自洽）并给出结论",
+      "notes": "典型防骗判断场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这个平台要先交 500 保证金才能继续赚钱，正常吗？",
+      "expected_behavior": "激活 project-vet-check，命中'先交钱=骗局'红线，判定高风险",
+      "notes": "先交钱骗局典型场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "微商招代理要先囤货再拉人，这是不是传销？",
+      "expected_behavior": "激活 project-vet-check，识别拉人头/囤货=传销变体特征",
+      "notes": "传销识别场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "想找个冷门生意做做，有什么方向？",
+      "expected_behavior": "不应激活 project-vet-check，应激活 niche-demand-mining",
+      "notes": "跨 skill 混淆诱饵：找方向而非判断"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "怎么设计一个'免费送'引流活动，后面怎么赚钱？",
+      "expected_behavior": "不应激活 project-vet-check，应激活 hook-psychology-sales（成交设计）",
+      "notes": "跨 skill 混淆诱饵：镜像 skill——设计合法成交 vs 识别收割"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "想加盟奶茶店，加盟前要查什么？",
+      "expected_behavior": "边界：部分激活 project-vet-check——查负面信息、用行业倒闭数据替代感觉、核实加盟费占比，同时建议用 lean-validate 小成本验证",
+      "notes": "边界：判断与验证的交界"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆）+ 1 条 edge_case"
+}

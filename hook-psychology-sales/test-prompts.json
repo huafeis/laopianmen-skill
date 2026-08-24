@@ -1,0 +1,52 @@
+{
+  "skill": "hook-psychology-sales",
+  "version": "0.1.0",
+  "source_book": "《捞偏门》 — 偏门网/小花花",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "产品卖不动，怎么设计促销和成交方案？",
+      "expected_behavior": "激活 hook-psychology-sales，设计入口品-信任-后端链路与消费阶梯",
+      "notes": "典型成交设计场景"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "要不要搞'免费送'来引流？后面靠什么赚钱？",
+      "expected_behavior": "激活 hook-psychology-sales，设计免费入口品与后端利润源，并做红线自查",
+      "notes": "免费钩子设计场景"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "怎么提高客户复购率和客单价？",
+      "expected_behavior": "激活 hook-psychology-sales，设计消费阶梯、占便宜感留存与定期触达",
+      "notes": "复购设计场景"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "这个'免费送手机'的活动是不是骗局？",
+      "expected_behavior": "不应激活 hook-psychology-sales，应激活 project-vet-check（识别收割）",
+      "notes": "跨 skill 混淆诱饵：镜像 skill——识别 vs 设计"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "想做抖音带货，从哪个渠道获客比较好？",
+      "expected_behavior": "不应激活 hook-psychology-sales，应激活 traffic-channel-pick",
+      "notes": "跨 skill 混淆诱饵：获客渠道问题"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "新品定价 9.9 还是 99 好？",
+      "expected_behavior": "边界：部分激活 hook-psychology-sales——用价值感知定价（高则担忧、低则疑质）确定区间；冷启动阶段可低价吸粉，但不能只答一个数字",
+      "notes": "边界：定价属于成交设计但需结合市场数据"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "3 条 should_trigger + 2 条 should_not_trigger（含 1 条跨 skill 混淆）+ 1 条 edge_case"
+}
